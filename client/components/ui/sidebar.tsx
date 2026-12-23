@@ -251,8 +251,9 @@ function SidebarTrigger({ className, onClick, ...props }: React.ComponentProps<t
     <Button
       data-sidebar="trigger"
       data-slot="sidebar-trigger"
-      variant="ghost"
-      size="icon-sm"
+      variant="plain"
+      size="sm"
+      shape="icon"
       className={cn(className)}
       onClick={(event) => {
         onClick?.(event);
