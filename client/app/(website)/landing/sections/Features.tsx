@@ -98,7 +98,7 @@ const FeatureCard = ({ src, title, description, label, href }: FeatureCardProps)
     }}
   >
     <Image src={src} width={512} height={512} className="mx-auto h-auto w-64" alt={title} />
-    <div className="flex flex-col gap-1">
+    <div className="flex grow flex-col gap-1">
       <h3 className="text-xl font-semibold">{title}</h3>
       <p>{description}</p>
     </div>

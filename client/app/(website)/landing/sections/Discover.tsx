@@ -85,6 +85,10 @@ export const Discover = () => {
 };
 
 const DiscoverCard = ({ icon: Icon, title, description }: DiscoverCardProps) => (
+  /**
+   * UI exception: no symmetrical color dark mode
+   * Light: border-color-600/10 bg-color-600/5 • Dark: border-color-400/20 bg-color-400/10
+   */
   <motion.div
     variants={{
       hidden: { opacity: 0, y: 20 },
@@ -94,14 +98,14 @@ const DiscoverCard = ({ icon: Icon, title, description }: DiscoverCardProps) => 
         transition: { duration: 0.8, ease: "easeInOut" },
       },
     }}
-    className="flex flex-col gap-4 rounded-sm border border-primary-700/10 bg-primary-700/5 px-4 py-8 text-center dark:border-primary-300/20 dark:bg-primary-300/10"
+    className="flex flex-col gap-4 rounded-sm border border-primary-600/10 bg-primary-600/5 px-4 py-8 text-center dark:border-primary-400/20 dark:bg-primary-400/10"
   >
-    <div className="mx-auto flex size-12 items-center justify-center rounded-full bg-primary-700/80 dark:bg-primary-300/80">
+    <div className="mx-auto flex size-12 items-center justify-center rounded-full bg-primary-600/80 dark:bg-primary-400/80">
       <Icon className="size-6 text-primary-50 dark:text-primary-950" />
     </div>
     <div className="flex flex-col gap-2">
-      <h3 className="text-xl font-medium text-primary-700 dark:text-primary-300">{title}</h3>
-      <p className="text-base text-primary-700/80 dark:text-primary-300/80">{description}</p>
+      <h3 className="text-xl font-medium text-primary-600 dark:text-primary-400">{title}</h3>
+      <p className="text-base text-primary-600/80 dark:text-primary-400/80">{description}</p>
     </div>
   </motion.div>
 );

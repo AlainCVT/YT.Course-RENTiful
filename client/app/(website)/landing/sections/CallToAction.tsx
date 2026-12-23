@@ -29,7 +29,9 @@ export const CallToAction = () => {
         viewport={{ once: true }}
         className="relative flex flex-col items-center justify-center gap-4 lg:flex-row lg:gap-24"
       >
-        <h2 className="text-2xl font-bold">Find Your Dream Rental Property</h2>
+        <h2 className="text-center text-2xl font-bold lg:text-right">
+          Find Your Dream Rental Property
+        </h2>
         <motion.div
           className="flex flex-col gap-4"
           initial={{ opacity: 0, y: 20 }}
@@ -37,7 +39,9 @@ export const CallToAction = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
         >
-          <p>Discover a wide range of rental properties in your desired location.</p>
+          <p className="text-center lg:text-left">
+            Discover a wide range of rental properties in your desired location.
+          </p>
           <div className="flex justify-center gap-2 lg:justify-start">
             <Button
               variant="filled"

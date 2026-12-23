@@ -22,7 +22,7 @@ export const Hero = () => {
         preload
       />
       <div className="absolute inset-0 bg-slate-950/60 backdrop-blur-xs" />
-      <div className="absolute flex max-w-4xl flex-col gap-8 px-16 text-center sm:px-12">
+      <div className="absolute flex max-w-4xl flex-col gap-8 px-6 text-center sm:px-8 lg:px-12 xl:px-16">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -40,14 +40,16 @@ export const Hero = () => {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.2, ease: "easeInOut" }}
-          className="w-full"
+          className="flex w-full items-center"
         >
           <Input
             type="text"
             placeholder="Search by city, neighborhood or address"
-            className="light"
+            className="light h-10"
           />
-          <Button>Search</Button>
+          <Button size="xl" className="origin-left">
+            Search
+          </Button>
         </MotionButtonGroup>
       </div>
     </div>

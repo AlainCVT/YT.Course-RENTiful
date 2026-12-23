@@ -2,6 +2,10 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
+@import "./styles/ui/button.css";
+@import "./styles/ui/focus.css";
+@import "./styles/ui/highlight.css";
+
 @custom-variant dark (&:where(.dark, .dark *:not(.light, .light *)));
 
 @theme inline {
@@ -134,6 +138,11 @@
     @apply border-border outline-ring/50;
   }
 
+  /**
+   * UI exception: no symmetrical color dark mode
+   * Light: bg-slate-50 • Dark: bg-slate-900
+   */
+
   html {
     @apply bg-slate-50 text-slate-900;
   }
@@ -147,11 +156,7 @@
   }
 
   .dark {
-    @apply text-slate-100;
-  }
-
-  ::selection {
-    @apply bg-primary/80 text-primary-foreground;
+    @apply text-slate-100!;
   }
 }
 
@@ -175,4 +180,8 @@ body,
 
 :is(a, button):is([disabled]) {
   @apply cursor-not-allowed;
+}
+
+*::selection {
+  @apply bg-primary/80 text-primary-foreground;
 }

@@ -1,5 +1,3 @@
-import { Footer } from "@/components/Footer";
-
 import { CallToAction } from "./sections/CallToAction";
 import { Discover } from "./sections/Discover";
 import { Feature } from "./sections/Features";
@@ -14,7 +12,6 @@ export default function Landing() {
         <Discover />
       </div>
       <CallToAction />
-      <Footer />
     </>
   );
 }
