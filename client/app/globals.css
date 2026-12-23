@@ -5,6 +5,7 @@
 @import "./styles/ui/button.css";
 @import "./styles/ui/focus.css";
 @import "./styles/ui/highlight.css";
+@import "./styles/overrides.css";
 
 @custom-variant dark (&:where(.dark, .dark *:not(.light, .light *)));
 

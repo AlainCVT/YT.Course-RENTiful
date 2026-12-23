@@ -1,6 +1,9 @@
-export const Logo = () => {
+import { clsx } from "cn";
+
+export const Logo = ({ className }: PropsWithClassName) => {
   return (
     <svg
+      className={clsx(className)}
       width="48"
       height="48"
       viewBox="0 0 48 48"

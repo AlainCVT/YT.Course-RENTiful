@@ -1,0 +1,161 @@
+[data-amplify-authenticator][data-variation="default"] {
+  @apply container mx-auto flex items-center justify-center px-6 py-6 sm:px-8 lg:px-12 xl:px-16;
+}
+
+[data-amplify-authenticator] [data-amplify-container] {
+  @apply w-full max-w-sm rounded-lg border border-slate-300 bg-slate-50 p-6 dark:border-slate-700 dark:bg-slate-950;
+}
+
+[data-amplify-authenticator] .amplify-heading.amplify-heading--4 {
+  @apply mt-4 font-semibold;
+}
+
+[data-amplify-authenticator] .amplify-text {
+  @apply text-sm text-slate-700 dark:text-slate-300;
+}
+
+[data-amplify-authenticator] .amplify-visually-hidden,
+[data-amplify-authenticator] .amplify-tabs__list {
+  @apply hidden;
+}
+
+[data-amplify-authenticator] .amplify-textfield,
+[data-amplify-authenticator] .amplify-radiogroupfield {
+  @apply my-4 grid gap-2;
+}
+
+[data-amplify-authenticator] .amplify-label,
+[data-amplify-authenticator] .amplify-fieldset__legend {
+  @apply flex items-center gap-2 text-sm leading-none font-medium text-slate-600 select-none dark:text-slate-400;
+}
+
+[data-amplify-authenticator] .amplify-input {
+  @apply h-8 w-full min-w-0 rounded-sm border border-slate-300 bg-slate-50 px-2.5 py-1 text-base text-slate-900 backdrop-blur-xs transition-colors outline-none md:text-sm dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100;
+  @apply focus-neutral;
+  @apply placeholder:text-slate-400 dark:placeholder:text-slate-600;
+  @apply aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40;
+}
+
+[data-amplify-authenticator] .amplify-passwordfield .amplify-field-group {
+  @apply relative flex items-center;
+}
+
+[data-amplify-authenticator] .amplify-passwordfield .amplify-field-group__field-wrapper {
+  @apply w-full;
+}
+
+[data-amplify-authenticator] .amplify-passwordfield .amplify-input {
+  @apply pr-10;
+}
+
+[data-amplify-authenticator] .amplify-passwordfield .amplify-field-group__outer-end {
+  @apply absolute right-0 mx-2 flex items-center;
+}
+
+[data-amplify-authenticator] .amplify-field__show-password {
+  @apply button size-6 focus-neutral text-slate-400 hover:text-slate-600 dark:text-slate-600 dark:hover:text-slate-400;
+}
+
+[data-amplify-authenticator] .amplify-icon {
+  @apply inline-flex items-center justify-center;
+}
+
+[data-amplify-authenticator] .amplify-radiogroup {
+  @apply flex gap-4;
+}
+
+[data-amplify-authenticator] .amplify-radio {
+  @apply button h-8 flex-1 cursor-pointer flex-row-reverse justify-end gap-2 button-outline-neutral py-1 pr-2;
+}
+
+[data-amplify-authenticator] .amplify-radio:has(input:checked) .amplify-radio__input::after {
+  @apply absolute size-[calc(100%-0.5rem)] rounded-full content-[""];
+}
+
+[data-amplify-authenticator] .amplify-radio:has(input:checked) .amplify-radio__input {
+  @apply after:bg-slate-700 dark:after:bg-slate-300;
+}
+
+[data-amplify-authenticator] .amplify-radio__input {
+  @apply relative inline-flex! size-4! cursor-pointer appearance-none items-center justify-center rounded-full bg-transparent p-0;
+}
+
+[data-amplify-authenticator] .amplify-radio__label {
+  @apply text-sm font-medium text-slate-700 dark:text-slate-300;
+}
+
+[data-amplify-authenticator] :has(.amplify-text--error),
+[data-amplify-authenticator] :has(.amplify-field__error-message) {
+  @apply -mt-2 mb-4;
+}
+
+[data-amplify-authenticator] .amplify-text--error,
+[data-amplify-authenticator] .amplify-field__error-message,
+[data-amplify-authenticator] .amplify-alert {
+  @apply flex items-start gap-2 rounded-sm px-2 py-1 text-sm;
+}
+
+[data-amplify-authenticator] .amplify-text--error,
+[data-amplify-authenticator] .amplify-field__error-message,
+[data-amplify-authenticator] .amplify-alert--error {
+  @apply highlight-danger;
+}
+
+[data-amplify-authenticator] .amplify-alert__icon,
+[data-amplify-authenticator] .amplify-alert__dismiss {
+  @apply my-0.75 inline-flex;
+}
+
+[data-amplify-authenticator] .amplify-alert__dismiss {
+  @apply button rounded-xs focus-danger button-plain-danger [&_svg]:size-3;
+}
+
+[data-amplify-authenticator]
+  .amplify-button:is(.amplify-button--primary):not(
+    .amplify-field__show-password,
+    .amplify-alert__dismiss
+  ) {
+  @apply button mt-2 h-8 w-full button-filled-primary focus-primary px-2.5 text-sm;
+}
+
+[data-amplify-authenticator]
+  .amplify-button:not(.amplify-button--primary):not(
+    .amplify-field__show-password,
+    .amplify-alert__dismiss
+  ) {
+  @apply button mt-2 h-8 w-full button-outline-neutral focus-neutral px-2.5 text-sm;
+}
+
+[data-amplify-authenticator] .amplify-button__loader-wrapper {
+  @apply flex items-center gap-1;
+}
+
+[data-amplify-authenticator] .amplify-loader {
+  @apply size-4 fill-none stroke-current;
+}
+
+[data-amplify-authenticator] .amplify-loader circle:last-of-type {
+  animation-name: amplify-loader-circular;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  animation-duration: 1000ms;
+  /**
+   * UI exception: no symmetrical color dark mode
+   * Light: stroke-color-400 • Dark: stroke-color-500
+   */
+  @apply origin-center stroke-primary-400 dark:stroke-primary-500;
+}
+
+@keyframes amplify-loader-circular {
+  0% {
+    stroke-dasharray: 100% 200%;
+    transform: rotate(120deg);
+  }
+  50% {
+    stroke-dasharray: 20% 400%;
+  }
+  100% {
+    stroke-dasharray: 100% 200%;
+    transform: rotate(480deg);
+  }
+}
