@@ -5,6 +5,11 @@ import cors from "cors";
 import helmet from "helmet";
 import morgan from "morgan";
 
+import { authMiddleware } from "@/middlewares/auth.middlewares";
+
+import { tenantRoutes } from "@/routes/tenant.routes";
+import { managerRoutes } from "@/routes/manager.routes";
+
 dotenv.config();
 
 const app = express();
@@ -16,9 +21,8 @@ app.use(bodyParser.json());
 app.use(bodyParser.urlencoded({ extended: false }));
 app.use(cors());
 
-app.get("/", (req, res) => {
-  res.send("route: /");
-});
+app.use("/tenants", authMiddleware(["tenant"]), tenantRoutes);
+app.use("/managers", authMiddleware(["manager"]), managerRoutes);
 
 const port = process.env.PORT || 3001;
 app.listen(port, () => {

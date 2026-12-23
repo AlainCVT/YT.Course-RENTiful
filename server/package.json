@@ -4,8 +4,8 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "build": "rimraf dist && npx tsc",
-    "dev": "npm run build && concurrently \"npx tsc -w\" \"nodemon dist/src/index.js\"",
+    "build": "rimraf dist && npx tsc && tsc-alias --resolve-full-paths --resolve-full-extension .js",
+    "dev": "npm run build && concurrently \"npx tsc -w\" \"npx tsc-alias -w --resolve-full-paths --resolve-full-extension .js\" \"nodemon dist/src/index.js\"",
     "prisma:generate": "prisma generate",
     "postprisma:generate": "shx cp -r node_modules/.prisma/client/index.d.ts ../client/types/schema.d.ts",
     "postinstall": "prisma skills sync || exit 0",
@@ -44,6 +44,7 @@
     "rimraf": "^6.1.6",
     "shx": "^0.4.0",
     "ts-node": "^10.9.2",
+    "tsc-alias": "^1.9.12",
     "typescript": "^5.9.3"
   }
 }
