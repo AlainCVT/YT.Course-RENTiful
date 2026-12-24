@@ -1,15 +1,39 @@
-import { clsx } from "cn";
-import Link from "next/link";
+"use client";
 
-import { Button } from "@/components/ui/button";
+import { signOut } from "aws-amplify/auth";
+import { clsx } from "cn";
+import { House, KeyRound, LogOut, Plus, Search, Settings2 } from "lucide-react";
+import Link from "next/link";
+import { redirect, usePathname } from "next/navigation";
+
+import { useGetAuthUserQuery } from "@/store/api";
 
 import { Logo } from "./Logo";
+import { Avatar, AvatarFallback, AvatarImage } from "./ui/avatar";
+import { Button } from "./ui/button";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "./ui/dropdown-menu";
 
 export const Header = ({ className }: PropsWithClassName) => {
+  const { data: authUser } = useGetAuthUserQuery();
+  const pathname = usePathname();
+
+  const isDashboardPage = pathname.startsWith("/managers") || pathname.startsWith("/tenants");
+
+  const handleSignOut = async () => {
+    await signOut();
+    redirect("/");
+  };
+
   return (
     <header
       className={clsx(
-        "sticky top-0 z-100 h-12 min-h-12 w-full border-b border-b-slate-700 bg-slate-900 px-8 shadow-xl dark:bg-slate-950",
+        "sticky top-0 z-50 h-12 min-h-12 w-full border-b border-b-slate-700 bg-slate-900 px-8 shadow-xl dark:bg-slate-950",
         className,
       )}
     >
@@ -29,22 +53,101 @@ export const Header = ({ className }: PropsWithClassName) => {
               </span>
             </div>
           </Button>
+          {isDashboardPage && authUser && (
+            <>
+              {authUser.userRole === "manager" && (
+                <Button
+                  variant="tinted"
+                  color="neutral"
+                  render={<Link href="/managers/new-property" />}
+                  nativeButton={false}
+                >
+                  <Plus className="size-4" />
+                  <span className="hidden md:inline">Add New Property</span>
+                </Button>
+              )}
+              {authUser.userRole === "tenant" && (
+                <Button
+                  variant="tinted"
+                  color="neutral"
+                  render={<Link href="/search" />}
+                  nativeButton={false}
+                >
+                  <Search className="size-4" />
+                  <span className="hidden md:block">Search Properties</span>
+                </Button>
+              )}
+            </>
+          )}
         </div>
-        <p className="hidden text-sm lg:block">
-          Discover your perfect rental apartment with our advanced search
-        </p>
+        {!isDashboardPage && (
+          <p className="hidden text-sm lg:block">
+            Discover your perfect rental apartment with our advanced search
+          </p>
+        )}
         <div className="flex items-center gap-4">
-          <Button
-            variant="outline"
-            color="neutral"
-            render={<Link href="/sign-in" />}
-            nativeButton={false}
-          >
-            Sign In
-          </Button>
-          <Button render={<Link href="/sign-up" />} nativeButton={false}>
-            Sign Up
-          </Button>
+          {authUser ? (
+            <DropdownMenu>
+              <DropdownMenuTrigger className="flex items-center gap-2 rounded-sm focus-neutral p-0.5">
+                <Avatar>
+                  <AvatarImage
+                    src={"image" in authUser.userInfo ? (authUser.userInfo.image as string) : ""}
+                  />
+                  <AvatarFallback>
+                    {authUser.userRole === "manager" && <House className="size-4" />}
+                    {authUser.userRole === "tenant" && <KeyRound className="size-4" />}
+                  </AvatarFallback>
+                </Avatar>
+                <p className="hidden text-sm font-semibold md:block">{authUser.userInfo?.name}</p>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent className="w-36">
+                <DropdownMenuItem
+                  render={
+                    <Link
+                      href={
+                        authUser.userRole === "manager"
+                          ? "/managers/properties"
+                          : "/tenants/favorites"
+                      }
+                    />
+                  }
+                >
+                  Go to Dashboard
+                </DropdownMenuItem>
+                <DropdownMenuSeparator />
+                <DropdownMenuItem
+                  render={
+                    <Link
+                      href={
+                        authUser.userRole === "manager" ? "/managers/settings" : "/tenants/settings"
+                      }
+                    />
+                  }
+                >
+                  <Settings2 className="size-4" />
+                  Settings
+                </DropdownMenuItem>
+                <DropdownMenuItem onClick={handleSignOut}>
+                  <LogOut className="size-4" />
+                  Sign out
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
+          ) : (
+            <>
+              <Button
+                variant="outline"
+                color="neutral"
+                render={<Link href="/sign-in" />}
+                nativeButton={false}
+              >
+                Sign In
+              </Button>
+              <Button render={<Link href="/sign-up" />} nativeButton={false}>
+                Sign Up
+              </Button>
+            </>
+          )}
         </div>
       </nav>
     </header>

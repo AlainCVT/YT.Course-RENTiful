@@ -3,6 +3,7 @@
 @import "shadcn/tailwind.css";
 
 @import "./styles/ui/button.css";
+@import "./styles/ui/dropdown-menu.css";
 @import "./styles/ui/focus.css";
 @import "./styles/ui/highlight.css";
 @import "./styles/overrides.css";

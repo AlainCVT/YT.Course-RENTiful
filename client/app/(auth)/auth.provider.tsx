@@ -155,7 +155,7 @@ export default function Auth({ children }: PropsWithChildren) {
   const pathname = usePathname();
 
   const isAuthPage = pathname.match(/^\/(sign-in|sign-up)$/);
-  const isDashboardPage = pathname.startsWith("/manager") || pathname.startsWith("/tenants");
+  const isDashboardPage = pathname.startsWith("/managers") || pathname.startsWith("/tenants");
 
   // Redirect authenticated users away from auth pages
   useEffect(() => {
