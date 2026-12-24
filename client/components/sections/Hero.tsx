@@ -11,7 +11,7 @@ const MotionButtonGroup = motion.create(ButtonGroup);
 
 export const Hero = () => {
   return (
-    <div className="dark relative flex h-[calc(100vh-3rem)] items-center justify-center">
+    <div className="dark relative flex h-[calc(100svh-3rem)] items-center justify-center">
       <Image
         src="/landing-splash.jpg"
         alt="RENTiful rental platform - hero section"
