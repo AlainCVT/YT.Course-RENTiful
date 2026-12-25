@@ -4,10 +4,11 @@ import { signOut } from "aws-amplify/auth";
 import { clsx } from "cn";
 import { House, KeyRound, LogOut, Moon, Plus, Search, Settings2, Sun } from "lucide-react";
 import Link from "next/link";
-import { redirect, usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 
 import { useTheme } from "@/contexts/theme";
-import { useGetAuthUserQuery } from "@/store/api";
+import { api, useGetAuthUserQuery } from "@/store/api";
+import { useAppDispatch } from "@/store/redux";
 
 import { Logo } from "./Logo";
 import { Avatar, AvatarFallback, AvatarImage } from "./ui/avatar";
@@ -21,29 +22,33 @@ import {
 } from "./ui/dropdown-menu";
 
 export const Header = ({ className }: PropsWithClassName) => {
-  const { data: authUser } = useGetAuthUserQuery();
+  const { data: authUser, isFetching, isLoading } = useGetAuthUserQuery();
+  const dispatch = useAppDispatch();
+  const router = useRouter();
   const { toggleTheme } = useTheme();
   const pathname = usePathname();
+  const isAuthStatusLoading = isLoading || (isFetching && !authUser);
 
   const isDashboardPage = pathname.startsWith("/managers") || pathname.startsWith("/tenants");
 
   const handleSignOut = async () => {
     await signOut();
-    redirect("/");
+    dispatch(api.util.upsertQueryData("getAuthUser", undefined, null));
+    router.replace("/");
   };
 
   return (
     <header
       className={clsx(
-        "sticky top-0 z-50 h-12 min-h-12 w-full border-b border-b-slate-700 bg-slate-900 px-8 shadow-xl dark:bg-slate-950",
+        "sticky top-0 z-50 h-12 min-h-12 w-full border-b border-b-slate-300 bg-slate-50 px-8 shadow-xl dark:border-b-slate-700 dark:bg-slate-800",
         className,
       )}
     >
-      <nav className="dark flex h-full items-center justify-between gap-4">
+      <nav className="flex h-full items-center justify-between gap-4">
         <div className="flex items-center gap-4 md:gap-6">
           <Button
             variant={null}
-            className="group text-primary-950 transition-colors hover:text-primary-600 dark:text-primary-50 dark:hover:text-primary-400"
+            className="group px-1! text-primary-950 transition-colors hover:text-primary-600 dark:text-primary-50 dark:hover:text-primary-400"
             render={<Link href="/" scroll={false} />}
             nativeButton={false}
           >
@@ -83,24 +88,24 @@ export const Header = ({ className }: PropsWithClassName) => {
           )}
         </div>
         {!isDashboardPage && (
-          <p className="hidden text-sm lg:block">
+          <p className="hidden text-sm font-medium text-slate-700 lg:block dark:text-slate-300">
             Discover your perfect rental apartment with our advanced search
           </p>
         )}
         <div className="flex items-center gap-4">
-          {authUser ? (
+          {isAuthStatusLoading ? null : authUser ? (
             <DropdownMenu>
               <DropdownMenuTrigger className="group flex items-center gap-2 rounded-sm focus-neutral p-0.5">
                 <Avatar>
                   <AvatarImage
                     src={"image" in authUser.userInfo ? (authUser.userInfo.image as string) : ""}
                   />
-                  <AvatarFallback className="transition-colors duration-200 group-hover:bg-slate-500/40 group-hover:text-slate-400">
+                  <AvatarFallback className="transition-colors duration-200 group-hover:bg-slate-500/40 group-hover:text-slate-700 dark:group-hover:text-slate-300">
                     {authUser.userRole === "manager" && <House className="size-4" />}
                     {authUser.userRole === "tenant" && <KeyRound className="size-4" />}
                   </AvatarFallback>
                 </Avatar>
-                <p className="hidden text-sm font-semibold text-slate-300 transition-colors duration-200 group-hover:text-slate-50 md:block">
+                <p className="hidden text-sm font-semibold text-slate-600 transition-colors duration-200 group-hover:text-slate-900 md:block dark:text-slate-400 dark:group-hover:text-slate-100">
                   {authUser.userInfo?.name}
                 </p>
               </DropdownMenuTrigger>

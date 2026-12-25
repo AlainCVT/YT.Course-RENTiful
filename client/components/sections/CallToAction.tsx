@@ -11,7 +11,7 @@ const MotionContainer = motion.create(Container);
 
 export const CallToAction = () => {
   return (
-    <div className="dark relative py-12">
+    <div className="dark relative border-t border-t-slate-300 py-12 dark:border-t-slate-700">
       <Image
         src="/landing-call-to-action.jpg"
         alt="RENTiful rental platform - search section"
@@ -29,7 +29,7 @@ export const CallToAction = () => {
         viewport={{ once: true }}
         className="relative flex flex-col items-center justify-center gap-4 lg:flex-row lg:gap-24"
       >
-        <h2 className="text-center text-2xl font-bold lg:text-right">
+        <h2 className="text-center text-2xl font-bold text-white lg:text-right">
           Find Your Dream Rental Property
         </h2>
         <motion.div
@@ -39,7 +39,7 @@ export const CallToAction = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
         >
-          <p className="text-center lg:text-left">
+          <p className="text-center text-slate-100 lg:text-left">
             Discover a wide range of rental properties in your desired location.
           </p>
           <div className="flex justify-center gap-2 lg:justify-start">

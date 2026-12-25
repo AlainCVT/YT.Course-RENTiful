@@ -9,22 +9,13 @@ import {
   useAuthenticator,
   View,
 } from "@aws-amplify/ui-react";
-import { Amplify } from "aws-amplify";
-import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { ComponentProps, PropsWithChildren, useEffect } from "react";
+import { ComponentProps, type PropsWithChildren, useEffect } from "react";
 
 import { Logo } from "@/components/Logo";
 import { Button } from "@/components/ui/button";
-
-Amplify.configure({
-  Auth: {
-    Cognito: {
-      userPoolId: process.env.NEXT_PUBLIC_AWS_COGNITO_USER_POOL_ID!,
-      userPoolClientId: process.env.NEXT_PUBLIC_AWS_COGNITO_USER_POOL_CLIENT_ID!,
-    },
-  },
-});
+import { api } from "@/store/api";
+import { useAppDispatch } from "@/store/redux";
 
 const components: NonNullable<ComponentProps<typeof Authenticator>["components"]> = {
   Header() {
@@ -48,17 +39,14 @@ const components: NonNullable<ComponentProps<typeof Authenticator>["components"]
       return <View className="text-slate-700 dark:text-slate-300">Connect to access</View>;
     },
     Footer() {
+      const router = useRouter();
+
       return (
         <View className="mt-2 text-center">
           <span className="text-sm text-slate-600 dark:text-slate-400">
             Don&apos;t have an account?
           </span>{" "}
-          <Button
-            variant="link"
-            role="button"
-            render={<Link href="/sign-up" />}
-            nativeButton={false}
-          >
+          <Button variant="link" role="button" onClick={() => router.push("/sign-up")}>
             Sign up
           </Button>
         </View>
@@ -88,17 +76,14 @@ const components: NonNullable<ComponentProps<typeof Authenticator>["components"]
       );
     },
     Footer() {
+      const router = useRouter();
+
       return (
         <View className="mt-2 text-center">
           <span className="text-sm text-slate-600 dark:text-slate-400">
             Already have an account?
           </span>{" "}
-          <Button
-            variant="link"
-            role="button"
-            render={<Link href="/sign-in" />}
-            nativeButton={false}
-          >
+          <Button variant="link" role="button" onClick={() => router.push("/sign-in")}>
             Sign in
           </Button>
         </View>
@@ -148,37 +133,38 @@ const formFields: AuthenticatorProps["formFields"] = {
   },
 };
 
-export default function Auth({ children }: PropsWithChildren) {
+function AuthenticatedRedirect({ children }: PropsWithChildren) {
+  const router = useRouter();
+  const dispatch = useAppDispatch();
   const { user } = useAuthenticator((context) => [context.user]);
 
-  const router = useRouter();
+  useEffect(() => {
+    if (user) {
+      dispatch(
+        api.endpoints.getAuthUser.initiate(undefined, {
+          forceRefetch: true,
+        }),
+      );
+      router.replace("/");
+    }
+  }, [dispatch, router, user]);
+
+  return user ? null : <>{children}</>;
+}
+
+export default function AuthLayout({ children }: PropsWithChildren) {
   const pathname = usePathname();
 
-  const isAuthPage = pathname.match(/^\/(sign-in|sign-up)$/);
-  const isDashboardPage = pathname.startsWith("/managers") || pathname.startsWith("/tenants");
-
-  // Redirect authenticated users away from auth pages
-  useEffect(() => {
-    if (user && isAuthPage) {
-      router.push("/");
-    }
-  }, [user, isAuthPage, router]);
-
-  // Allow access to public pages without authentication
-  if (!isAuthPage && !isDashboardPage) {
-    return <>{children}</>;
-  }
-
   return (
-    <div className="grid h-full">
+    <main className="flex grow items-center pb-12">
       <Authenticator
         key={pathname}
-        initialState={pathname.includes("sign-up") ? "signUp" : "signIn"}
+        initialState={pathname === "/sign-up" ? "signUp" : "signIn"}
         components={components}
         formFields={formFields}
       >
-        {() => <>{children}</>}
+        {() => <AuthenticatedRedirect>{children}</AuthenticatedRedirect>}
       </Authenticator>
-    </div>
+    </main>
   );
 }

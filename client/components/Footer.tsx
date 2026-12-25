@@ -45,7 +45,7 @@ export const Footer = () => {
       <Container className="grid justify-items-start gap-4 lg:grid-cols-[1fr_3fr] lg:gap-12">
         <Button
           variant={null}
-          className="group text-primary-950 transition-colors hover:text-primary-600 dark:text-primary-50 dark:hover:text-primary-400"
+          className="group px-1! text-primary-950 transition-colors hover:text-primary-600 dark:text-primary-50 dark:hover:text-primary-400"
           render={<Link href="/" scroll={false} />}
           nativeButton={false}
         >

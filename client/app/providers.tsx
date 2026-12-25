@@ -1,21 +1,24 @@
 "use client";
 
-import { Authenticator } from "@aws-amplify/ui-react";
+import { Amplify } from "aws-amplify";
 import type { PropsWithChildren } from "react";
 
 import { ThemeProvider } from "@/contexts/theme";
 import StoreProvider from "@/store/redux";
 
-import Auth from "./(auth)/auth.provider";
+Amplify.configure({
+  Auth: {
+    Cognito: {
+      userPoolId: process.env.NEXT_PUBLIC_AWS_COGNITO_USER_POOL_ID!,
+      userPoolClientId: process.env.NEXT_PUBLIC_AWS_COGNITO_USER_POOL_CLIENT_ID!,
+    },
+  },
+});
 
 const Providers = ({ children }: PropsWithChildren) => {
   return (
     <StoreProvider>
-      <Authenticator.Provider>
-        <Auth>
-          <ThemeProvider>{children}</ThemeProvider>
-        </Auth>
-      </Authenticator.Provider>
+      <ThemeProvider>{children}</ThemeProvider>
     </StoreProvider>
   );
 };

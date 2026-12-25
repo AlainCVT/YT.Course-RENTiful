@@ -30,7 +30,7 @@ export const api = createApi({
   reducerPath: "api",
   tagTypes: [],
   endpoints: (build) => ({
-    getAuthUser: build.query<User, void>({
+    getAuthUser: build.query<User | null, void>({
       queryFn: async (_, __, ___, fetchWithBQ) => {
         try {
           const session = await fetchAuthSession();
@@ -62,8 +62,8 @@ export const api = createApi({
               userRole,
             },
           };
-        } catch (error) {
-          throw new Error(error instanceof Error ? error.message : "Could not fetch user data");
+        } catch {
+          return { data: null };
         }
       },
     }),

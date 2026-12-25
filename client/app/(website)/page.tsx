@@ -7,7 +7,7 @@ export default function Landing() {
   return (
     <>
       <Hero />
-      <div className="py-24">
+      <div className="bg-linear-to-b from-white to-slate-100 py-24 dark:from-slate-800 dark:to-slate-900">
         <Feature />
         <Discover />
       </div>
