@@ -3,7 +3,7 @@
 }
 
 [data-amplify-authenticator] [data-amplify-container] {
-  @apply w-full max-w-sm rounded-lg border border-slate-300 bg-slate-50 p-6 dark:border-slate-700 dark:bg-slate-950;
+  @apply w-full max-w-sm rounded-lg border border-slate-300 bg-slate-50 p-6 dark:border-slate-700 dark:bg-slate-800;
 }
 
 [data-amplify-authenticator] .amplify-heading.amplify-heading--4 {
@@ -30,10 +30,7 @@
 }
 
 [data-amplify-authenticator] .amplify-input {
-  @apply h-8 w-full min-w-0 rounded-sm border border-slate-300 bg-slate-50 px-2.5 py-1 text-base text-slate-900 backdrop-blur-xs transition-colors outline-none md:text-sm dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100;
-  @apply focus-neutral;
-  @apply placeholder:text-slate-400 dark:placeholder:text-slate-600;
-  @apply aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40;
+  @apply input h-8;
 }
 
 [data-amplify-authenticator] .amplify-passwordfield .amplify-field-group {
@@ -64,20 +61,30 @@
   @apply flex gap-4;
 }
 
-[data-amplify-authenticator] .amplify-radio {
-  @apply button h-8 flex-1 cursor-pointer flex-row-reverse justify-end gap-2 button-outline-neutral py-1 pr-2;
+[data-amplify-authenticator] .amplify-radiogroup .amplify-radio {
+  @apply button h-8 flex-1 cursor-pointer flex-row-reverse justify-end gap-2 border-slate-300 bg-white py-1 pr-2 text-slate-700 hover:border-slate-400 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:border-slate-600;
 }
 
-[data-amplify-authenticator] .amplify-radio:has(input:checked) .amplify-radio__input::after {
+[data-amplify-authenticator]
+  .amplify-radiogroup
+  .amplify-radio:has(input:checked)
+  .amplify-radio__input::after {
   @apply absolute size-[calc(100%-0.5rem)] rounded-full content-[""];
 }
 
-[data-amplify-authenticator] .amplify-radio:has(input:checked) .amplify-radio__input {
+[data-amplify-authenticator]
+  .amplify-radiogroup
+  .amplify-radio:has(input:checked)
+  .amplify-radio__input {
   @apply after:bg-slate-700 dark:after:bg-slate-300;
 }
 
+[data-amplify-authenticator] .amplify-radiogroup .amplify-radio:hover .amplify-radio__input {
+  @apply hover:border-slate-400 dark:hover:border-slate-600;
+}
+
 [data-amplify-authenticator] .amplify-radio__input {
-  @apply relative inline-flex! size-4! cursor-pointer appearance-none items-center justify-center rounded-full bg-transparent p-0;
+  @apply relative inline-flex! size-4! cursor-pointer appearance-none items-center justify-center rounded-full bg-white p-0 dark:bg-slate-900;
 }
 
 [data-amplify-authenticator] .amplify-radio__label {
@@ -139,11 +146,7 @@
   animation-timing-function: linear;
   animation-iteration-count: infinite;
   animation-duration: 1000ms;
-  /**
-   * UI exception: no symmetrical color dark mode
-   * Light: stroke-color-400 • Dark: stroke-color-500
-   */
-  @apply origin-center stroke-primary-400 dark:stroke-primary-500;
+  @apply origin-center stroke-primary-400 dark:stroke-primary-600;
 }
 
 @keyframes amplify-loader-circular {

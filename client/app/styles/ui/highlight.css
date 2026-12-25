@@ -1,23 +1,21 @@
 /**
  * Highlight
- * UI exception: no symmetrical color dark mode
- * Light: bg-color-400/10 • Dark: bg-color-500/20
  */
 @utility highlight-primary {
-  @apply bg-primary-400/10 text-primary-700 dark:bg-primary-500/20 dark:text-primary-300;
+  @apply bg-primary-500/20 text-primary-700 dark:text-primary-300;
 }
 @utility highlight-neutral {
-  @apply bg-slate-400/10 text-slate-700 dark:bg-slate-500/20 dark:text-slate-300;
+  @apply bg-slate-500/20 text-slate-700 dark:text-slate-300;
 }
 @utility highlight-danger {
-  @apply bg-rose-400/10 text-rose-700 dark:bg-rose-500/20 dark:text-rose-300;
+  @apply bg-rose-500/20 text-rose-700 dark:text-rose-300;
 }
 @utility highlight-info {
-  @apply bg-sky-400/10 text-sky-700 dark:bg-sky-500/20 dark:text-sky-300;
+  @apply bg-sky-500/20 text-sky-700 dark:text-sky-300;
 }
 @utility highlight-success {
-  @apply bg-emerald-400/10 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300;
+  @apply bg-emerald-500/20 text-emerald-700 dark:text-emerald-300;
 }
 @utility highlight-warning {
-  @apply bg-amber-400/10 text-amber-700 dark:bg-amber-500/20 dark:text-amber-300;
+  @apply bg-amber-500/20 text-amber-700 dark:text-amber-300;
 }

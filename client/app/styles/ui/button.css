@@ -7,120 +7,110 @@
 
 /**
  * Button filled
- * UI exception: no symmetrical color dark mode
- * Light: bg-color-400 hover:bg-color-500 • Dark: bg-color-500 hover:bg-color-600
  */
 @utility button-filled-primary {
-  @apply border-primary-300 bg-primary-400 text-primary-50 hover:bg-primary-500 dark:border-primary-700 dark:bg-primary-500 dark:hover:bg-primary-600;
+  @apply border-primary-300 bg-primary-400 text-primary-50 hover:bg-primary-500 dark:border-primary-700 dark:bg-primary-600;
 }
 @utility button-filled-neutral {
-  @apply border-slate-300 bg-slate-400 text-slate-50 hover:bg-slate-500 dark:border-slate-700 dark:bg-slate-500 dark:hover:bg-slate-600;
+  @apply border-slate-300 bg-slate-400 text-slate-50 hover:bg-slate-500 dark:border-slate-700 dark:bg-slate-600;
 }
 @utility button-filled-danger {
-  @apply border-rose-300 bg-rose-400 text-rose-50 hover:bg-rose-500 dark:border-rose-700 dark:bg-rose-500 dark:hover:bg-rose-600;
+  @apply border-rose-300 bg-rose-400 text-rose-50 hover:bg-rose-500 dark:border-rose-700 dark:bg-rose-600;
 }
 @utility button-filled-info {
-  @apply border-sky-300 bg-sky-400 text-sky-50 hover:bg-sky-500 dark:border-sky-700 dark:bg-sky-500 dark:hover:bg-sky-600;
+  @apply border-sky-300 bg-sky-400 text-sky-50 hover:bg-sky-500 dark:border-sky-700 dark:bg-sky-600;
 }
 @utility button-filled-success {
-  @apply border-emerald-300 bg-emerald-400 text-emerald-50 hover:bg-emerald-500 dark:border-emerald-700 dark:bg-emerald-500 dark:hover:bg-emerald-600;
+  @apply border-emerald-300 bg-emerald-400 text-emerald-50 hover:bg-emerald-500 dark:border-emerald-700 dark:bg-emerald-600;
 }
 @utility button-filled-warning {
-  @apply border-amber-300 bg-amber-400 text-amber-50 hover:bg-amber-500 dark:border-amber-700 dark:bg-amber-500 dark:hover:bg-amber-600;
+  @apply border-amber-300 bg-amber-400 text-amber-50 hover:bg-amber-500 dark:border-amber-700 dark:bg-amber-600;
 }
 
 /**
  * Button tinted
- * UI exception: no symmetrical color dark mode
- * Light: bg-color-400/10 hover:bg-color-400/20 • Dark: bg-color-500/20 hover:bg-color-500/30
  */
 @utility button-tinted-primary {
-  @apply bg-primary-400/10 text-primary-700 hover:bg-primary-400/20 dark:bg-primary-500/20 dark:text-primary-300 dark:hover:bg-primary-500/30;
+  @apply bg-primary-500/20 text-primary-700 hover:bg-primary-500/40 dark:text-primary-300;
 }
 @utility button-tinted-neutral {
-  @apply bg-slate-400/10 text-slate-700 hover:bg-slate-400/20 dark:bg-slate-500/20 dark:text-slate-300 dark:hover:bg-slate-500/30;
+  @apply bg-slate-500/20 text-slate-700 hover:bg-slate-500/40 dark:text-slate-300;
 }
 @utility button-tinted-danger {
-  @apply bg-rose-400/10 text-rose-700 hover:bg-rose-400/20 dark:bg-rose-500/20 dark:text-rose-300 dark:hover:bg-rose-500/30;
+  @apply bg-rose-500/20 text-rose-700 hover:bg-rose-500/40 dark:text-rose-300;
 }
 @utility button-tinted-info {
-  @apply bg-sky-400/10 text-sky-700 hover:bg-sky-400/20 dark:bg-sky-500/20 dark:text-sky-300 dark:hover:bg-sky-500/30;
+  @apply bg-sky-500/20 text-sky-700 hover:bg-sky-500/40 dark:text-sky-300;
 }
 @utility button-tinted-success {
-  @apply bg-emerald-400/10 text-emerald-700 hover:bg-emerald-400/20 dark:bg-emerald-500/20 dark:text-emerald-300 dark:hover:bg-emerald-500/30;
+  @apply bg-emerald-500/20 text-emerald-700 hover:bg-emerald-500/40 dark:text-emerald-300;
 }
 @utility button-tinted-warning {
-  @apply bg-amber-400/10 text-amber-700 hover:bg-amber-400/20 dark:bg-amber-500/20 dark:text-amber-300 dark:hover:bg-amber-500/30;
+  @apply bg-amber-500/20 text-amber-700 hover:bg-amber-500/40 dark:text-amber-300;
 }
 
 /**
  * Button outline
- * UI exception: no symmetrical color dark mode
- * Light: border-color-400/20 hover:bg-color-400/10 • Dark: border-color-500/40 hover:bg-color-500/20
  */
 @utility button-outline-primary {
-  @apply border-primary-400/20 bg-transparent text-primary-700 hover:bg-primary-400/10 dark:border-primary-500/40 dark:text-primary-300 dark:hover:bg-primary-500/20;
+  @apply border-primary-300 bg-transparent text-primary-700 hover:bg-primary-500/20 dark:border-primary-700 dark:text-primary-300;
 }
 @utility button-outline-neutral {
-  @apply border-slate-400/20 bg-transparent text-slate-700 hover:bg-slate-400/10 dark:border-slate-500/40 dark:text-slate-300 dark:hover:bg-slate-500/20;
+  @apply border-slate-300 bg-transparent text-slate-700 hover:bg-slate-500/20 dark:border-slate-700 dark:text-slate-300;
 }
 @utility button-outline-danger {
-  @apply border-rose-400/20 bg-transparent text-rose-700 hover:bg-rose-400/10 dark:border-rose-500/40 dark:text-rose-300 dark:hover:bg-rose-500/20;
+  @apply border-rose-300 bg-transparent text-rose-700 hover:bg-rose-500/20 dark:border-rose-700 dark:text-rose-300;
 }
 @utility button-outline-info {
-  @apply border-sky-400/20 bg-transparent text-sky-700 hover:bg-sky-400/10 dark:border-sky-500/40 dark:text-sky-300 dark:hover:bg-sky-500/20;
+  @apply border-sky-300 bg-transparent text-sky-700 hover:bg-sky-500/20 dark:border-sky-700 dark:text-sky-300;
 }
 @utility button-outline-success {
-  @apply border-emerald-400/20 bg-transparent text-emerald-700 hover:bg-emerald-400/10 dark:border-emerald-500/40 dark:text-emerald-300 dark:hover:bg-emerald-500/20;
+  @apply border-emerald-300 bg-transparent text-emerald-700 hover:bg-emerald-500/20 dark:border-emerald-700 dark:text-emerald-300;
 }
 @utility button-outline-warning {
-  @apply border-amber-400/20 bg-transparent text-amber-700 hover:bg-amber-400/10 dark:border-amber-500/40 dark:text-amber-300 dark:hover:bg-amber-500/20;
+  @apply border-amber-300 bg-transparent text-amber-700 hover:bg-amber-500/20 dark:border-amber-700 dark:text-amber-300;
 }
 
 /**
  * Button plain
- * UI exception: no symmetrical color dark mode
- * Light: hover:bg-color-400/10 • Dark: hover:bg-color-500/20
  */
 @utility button-plain-primary {
-  @apply bg-transparent text-primary-700 hover:bg-primary-400/10 dark:text-primary-300 dark:hover:bg-primary-500/20;
+  @apply bg-transparent text-primary-700 hover:bg-primary-500/20 dark:text-primary-300;
 }
 @utility button-plain-neutral {
-  @apply bg-transparent text-slate-700 hover:bg-slate-400/10 dark:text-slate-300 dark:hover:bg-slate-500/20;
+  @apply bg-transparent text-slate-700 hover:bg-slate-500/20 dark:text-slate-300;
 }
 @utility button-plain-danger {
-  @apply bg-transparent text-rose-700 hover:bg-rose-400/10 dark:text-rose-300 dark:hover:bg-rose-500/20;
+  @apply bg-transparent text-rose-700 hover:bg-rose-500/20 dark:text-rose-300;
 }
 @utility button-plain-info {
-  @apply bg-transparent text-sky-700 hover:bg-sky-400/10 dark:text-sky-300 dark:hover:bg-sky-500/20;
+  @apply bg-transparent text-sky-700 hover:bg-sky-500/20 dark:text-sky-300;
 }
 @utility button-plain-success {
-  @apply bg-transparent text-emerald-700 hover:bg-emerald-400/10 dark:text-emerald-300 dark:hover:bg-emerald-500/20;
+  @apply bg-transparent text-emerald-700 hover:bg-emerald-500/20 dark:text-emerald-300;
 }
 @utility button-plain-warning {
-  @apply bg-transparent text-amber-700 hover:bg-amber-400/10 dark:text-amber-300 dark:hover:bg-amber-500/20;
+  @apply bg-transparent text-amber-700 hover:bg-amber-500/20 dark:text-amber-300;
 }
 
 /**
  * Button link
- * UI exception: no symmetrical color dark mode
- * Light: text-color-700 • Dark: text-color-400
  */
 @utility button-link-primary {
-  @apply text-primary-700 dark:text-primary-400;
+  @apply text-primary-700 dark:text-primary-300;
 }
 @utility button-link-neutral {
-  @apply text-slate-700 dark:text-slate-400;
+  @apply text-slate-700 dark:text-slate-300;
 }
 @utility button-link-danger {
-  @apply text-rose-700 dark:text-rose-400;
+  @apply text-rose-700 dark:text-rose-300;
 }
 @utility button-link-info {
-  @apply text-sky-700 dark:text-sky-400;
+  @apply text-sky-700 dark:text-sky-300;
 }
 @utility button-link-success {
-  @apply text-emerald-700 dark:text-emerald-400;
+  @apply text-emerald-700 dark:text-emerald-300;
 }
 @utility button-link-warning {
-  @apply text-amber-700 dark:text-amber-400;
+  @apply text-amber-700 dark:text-amber-300;
 }

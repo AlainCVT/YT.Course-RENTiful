@@ -4,22 +4,14 @@
 
 @utility dropdown-menu-content {
   @apply rounded-sm p-1 ring-1 duration-100;
-  /**
-   * UI exception: no symmetrical color dark mode
-   * Light: bg-slate-50 • Dark: bg-slate-900
-   */
-  @apply bg-slate-50 text-slate-700 ring-slate-300 dark:bg-slate-900 dark:text-slate-300 dark:ring-slate-700;
+  @apply bg-slate-100 text-slate-700 ring-slate-300 dark:bg-slate-900 dark:text-slate-300 dark:ring-slate-700;
   @apply data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2;
   @apply data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95;
 }
 
 @utility dropdown-menu-item {
-  /**
-   * UI exception: no symmetrical color dark mode
-   * Light: hover:bg-color-400/10 • Dark: hover:bg-color-500/20
-   */
   @apply relative flex cursor-pointer items-center gap-1.5 rounded-xs px-1.5 py-1 text-sm font-medium outline-hidden select-none;
-  @apply text-slate-700 focus:bg-slate-400/10 focus:text-slate-700 dark:text-slate-300 dark:focus:bg-slate-500/20 dark:focus:text-slate-300;
+  @apply text-slate-700 focus:bg-slate-500/20 focus:text-slate-700 dark:text-slate-300 dark:focus:text-slate-300;
   @apply not-data-[variant=destructive]:focus:**:text-slate-700 dark:not-data-[variant=destructive]:focus:**:text-slate-300;
   @apply data-inset:pl-7;
   @apply data-disabled:pointer-events-none data-disabled:opacity-50;
@@ -27,12 +19,6 @@
 }
 
 @utility dropdown-menu-item-opener {
-  /**
-   * UI exception: no symmetrical color dark mode
-   * Light: hover:bg-color-400/10 • Dark: hover:bg-color-500/20
-   */
-  @apply data-popup-open:bg-slate-400/10 dark:data-popup-open:bg-slate-500/20;
-  @apply data-popup-open:text-slate-700 dark:data-popup-open:text-slate-300;
-  @apply data-open:bg-slate-400/10 dark:data-open:bg-slate-500/20;
-  @apply data-open:text-slate-700 dark:data-open:text-slate-300;
+  @apply data-popup-open:bg-slate-500/20 data-popup-open:text-slate-700 dark:data-popup-open:text-slate-300;
+  @apply data-open:bg-slate-500/20 data-open:text-slate-700 dark:data-open:text-slate-300;
 }

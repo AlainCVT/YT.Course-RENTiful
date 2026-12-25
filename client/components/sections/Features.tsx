@@ -100,7 +100,7 @@ const FeatureCard = ({ src, title, description, label, href }: FeatureCardProps)
     <Image src={src} width={512} height={512} className="mx-auto h-auto w-64" alt={title} />
     <div className="flex grow flex-col gap-1">
       <h3 className="text-xl font-semibold">{title}</h3>
-      <p>{description}</p>
+      <p className="text-slate-600 dark:text-slate-400">{description}</p>
     </div>
     <Button
       className="mx-auto"
