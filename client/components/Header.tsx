@@ -2,10 +2,11 @@
 
 import { signOut } from "aws-amplify/auth";
 import { clsx } from "cn";
-import { House, KeyRound, LogOut, Plus, Search, Settings2 } from "lucide-react";
+import { House, KeyRound, LogOut, Moon, Plus, Search, Settings2, Sun } from "lucide-react";
 import Link from "next/link";
 import { redirect, usePathname } from "next/navigation";
 
+import { useTheme } from "@/contexts/theme";
 import { useGetAuthUserQuery } from "@/store/api";
 
 import { Logo } from "./Logo";
@@ -21,6 +22,7 @@ import {
 
 export const Header = ({ className }: PropsWithClassName) => {
   const { data: authUser } = useGetAuthUserQuery();
+  const { toggleTheme } = useTheme();
   const pathname = usePathname();
 
   const isDashboardPage = pathname.startsWith("/managers") || pathname.startsWith("/tenants");
@@ -88,17 +90,19 @@ export const Header = ({ className }: PropsWithClassName) => {
         <div className="flex items-center gap-4">
           {authUser ? (
             <DropdownMenu>
-              <DropdownMenuTrigger className="flex items-center gap-2 rounded-sm focus-neutral p-0.5">
+              <DropdownMenuTrigger className="group flex items-center gap-2 rounded-sm focus-neutral p-0.5">
                 <Avatar>
                   <AvatarImage
                     src={"image" in authUser.userInfo ? (authUser.userInfo.image as string) : ""}
                   />
-                  <AvatarFallback>
+                  <AvatarFallback className="transition-colors duration-200 group-hover:bg-slate-500/40 group-hover:text-slate-400">
                     {authUser.userRole === "manager" && <House className="size-4" />}
                     {authUser.userRole === "tenant" && <KeyRound className="size-4" />}
                   </AvatarFallback>
                 </Avatar>
-                <p className="hidden text-sm font-semibold md:block">{authUser.userInfo?.name}</p>
+                <p className="hidden text-sm font-semibold text-slate-300 transition-colors duration-200 group-hover:text-slate-50 md:block">
+                  {authUser.userInfo?.name}
+                </p>
               </DropdownMenuTrigger>
               <DropdownMenuContent className="w-36">
                 <DropdownMenuItem
@@ -148,6 +152,17 @@ export const Header = ({ className }: PropsWithClassName) => {
               </Button>
             </>
           )}
+          <Button
+            aria-label="Toggle color theme"
+            title="Toggle color theme"
+            variant="outline"
+            color="neutral"
+            shape="icon"
+            onClick={() => toggleTheme()}
+          >
+            <Sun className="hidden dark:block" />
+            <Moon className="dark:hidden" />
+          </Button>
         </div>
       </nav>
     </header>
