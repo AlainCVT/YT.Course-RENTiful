@@ -16,7 +16,9 @@ function Avatar({
       data-slot="avatar"
       data-size={size}
       className={cn(
-        "group/avatar relative flex size-8 shrink-0 rounded-full select-none after:absolute after:inset-0 after:rounded-full after:border after:border-slate-300 after:mix-blend-darken data-[size=lg]:size-10 data-[size=sm]:size-6 dark:after:border-slate-700 dark:after:mix-blend-lighten",
+        "group/avatar relative flex size-8 shrink-0 rounded-full select-none",
+        "data-[size=lg]:size-10 data-[size=sm]:size-6",
+        "after:absolute after:inset-0 after:rounded-full after:border after:border-slate-300 after:mix-blend-darken dark:after:border-slate-700 dark:after:mix-blend-lighten",
         className,
       )}
       {...props}
@@ -39,7 +41,8 @@ function AvatarFallback({ className, ...props }: AvatarPrimitive.Fallback.Props)
     <AvatarPrimitive.Fallback
       data-slot="avatar-fallback"
       className={cn(
-        "flex size-full items-center justify-center rounded-full border-slate-300 bg-slate-200 text-sm text-slate-500 group-data-[size=sm]/avatar:text-xs dark:border-slate-700 dark:bg-slate-800",
+        "flex size-full items-center justify-center rounded-full border-slate-300 bg-slate-500/20 text-sm text-slate-500 transition-colors duration-200 dark:border-slate-700",
+        "group-data-[size=sm]/avatar:text-xs",
         className,
       )}
       {...props}
@@ -52,7 +55,7 @@ function AvatarBadge({ className, ...props }: React.ComponentProps<"span">) {
     <span
       data-slot="avatar-badge"
       className={cn(
-        "absolute right-0 bottom-0 z-10 inline-flex items-center justify-center rounded-full bg-primary-500 text-primary-50 bg-blend-color ring-2 ring-slate-300 select-none dark:text-primary-950 dark:ring-slate-700",
+        "absolute right-0 bottom-0 z-10 inline-flex items-center justify-center rounded-full bg-primary-500 text-primary-100 bg-blend-color ring-2 ring-slate-300 select-none dark:text-primary-900 dark:ring-slate-700",
         "group-data-[size=sm]/avatar:size-2 group-data-[size=sm]/avatar:[&>svg]:hidden",
         "group-data-[size=default]/avatar:size-2.5 group-data-[size=default]/avatar:[&>svg]:size-2",
         "group-data-[size=lg]/avatar:size-3 group-data-[size=lg]/avatar:[&>svg]:size-2",
@@ -68,7 +71,7 @@ function AvatarGroup({ className, ...props }: React.ComponentProps<"div">) {
     <div
       data-slot="avatar-group"
       className={cn(
-        "group/avatar-group flex -space-x-2 *:data-[slot=avatar]:ring-2 *:data-[slot=avatar]:ring-slate-50 dark:*:data-[slot=avatar]:ring-slate-900",
+        "group/avatar-group flex -space-x-2 *:data-[slot=avatar]:ring-2 *:data-[slot=avatar]:ring-slate-300 dark:*:data-[slot=avatar]:ring-slate-700",
         className,
       )}
       {...props}
@@ -81,7 +84,9 @@ function AvatarGroupCount({ className, ...props }: React.ComponentProps<"div">) 
     <div
       data-slot="avatar-group-count"
       className={cn(
-        "relative flex size-8 shrink-0 items-center justify-center rounded-full bg-slate-200 text-sm text-slate-500 ring-2 ring-slate-50 group-has-data-[size=lg]/avatar-group:size-10 group-has-data-[size=sm]/avatar-group:size-6 dark:bg-slate-800 dark:ring-slate-900 [&>svg]:size-4 group-has-data-[size=lg]/avatar-group:[&>svg]:size-5 group-has-data-[size=sm]/avatar-group:[&>svg]:size-3",
+        "relative flex size-8 shrink-0 items-center justify-center rounded-full bg-slate-200 text-sm text-slate-500 ring-2 ring-slate-300 dark:bg-slate-800 dark:ring-slate-700",
+        "group-has-data-[size=lg]/avatar-group:size-10 group-has-data-[size=sm]/avatar-group:size-6",
+        "[&>svg]:size-4 group-has-data-[size=lg]/avatar-group:[&>svg]:size-5 group-has-data-[size=sm]/avatar-group:[&>svg]:size-3",
         className,
       )}
       {...props}

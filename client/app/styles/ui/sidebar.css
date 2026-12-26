@@ -1,0 +1,22 @@
+/**
+ * Sidebar
+ */
+
+@utility sidebar-container {
+  @apply bg-slate-50 text-slate-900 dark:bg-slate-800 dark:text-slate-100;
+}
+
+@utility sidebar-action {
+  @apply flex aspect-square w-5 items-center justify-center rounded-sm p-0 outline-hidden transition-colors duration-200 group-data-[collapsible=icon]:hidden;
+  @apply text-slate-700 hover:bg-slate-500/20 hover:text-slate-900 active:bg-slate-500/10 active:text-slate-900 dark:text-slate-300 dark:hover:text-slate-100 dark:active:text-slate-100;
+  @apply after:absolute after:-inset-2 md:after:hidden;
+  @apply [&>svg]:size-4 [&>svg]:shrink-0;
+}
+
+@utility sidebar-button {
+  @apply flex items-center gap-2 overflow-hidden rounded-sm border focus-neutral border-transparent outline-hidden transition-all duration-200;
+  @apply text-slate-700 hover:bg-slate-500/20 hover:text-slate-900 active:bg-slate-500/10 active:text-slate-900 dark:text-slate-300 dark:hover:text-slate-100 dark:active:text-slate-100;
+  @apply data-active:bg-slate-500/20 data-active:text-slate-900 dark:data-active:text-slate-100;
+  @apply aria-disabled disabled;
+  @apply [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0 [&>svg]:text-slate-500 [&>svg]:transition-colors [&>svg]:duration-200 hover:[&>svg]:text-slate-600 dark:hover:[&>svg]:text-slate-400;
+}

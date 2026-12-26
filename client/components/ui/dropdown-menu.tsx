@@ -38,8 +38,7 @@ function DropdownMenuContent({
         <MenuPrimitive.Popup
           data-slot="dropdown-menu-content"
           className={cn(
-            "dropdown-menu-content",
-            "z-50 max-h-(--available-height) w-(--anchor-width) min-w-32 origin-(--transform-origin) overflow-x-hidden overflow-y-auto shadow-md outline-none",
+            "z-50 max-h-(--available-height) w-(--anchor-width) min-w-32 origin-(--transform-origin) dropdown-menu-content overflow-x-hidden overflow-y-auto shadow-md outline-none",
             "data-[side=inline-end]:slide-in-from-left-2 data-[side=inline-start]:slide-in-from-right-2",
             "data-closed:overflow-hidden",
             className,
@@ -115,7 +114,7 @@ function DropdownMenuSubTrigger({
     <MenuPrimitive.SubmenuTrigger
       data-slot="dropdown-menu-sub-trigger"
       data-inset={inset}
-      className={cn("dropdown-menu-item", "dropdown-menu-item-opener", className)}
+      className={cn("dropdown-menu-item dropdown-menu-item-opener", className)}
       {...props}
     >
       {children}
@@ -135,7 +134,7 @@ function DropdownMenuSubContent({
   return (
     <DropdownMenuContent
       data-slot="dropdown-menu-sub-content"
-      className={cn("dropdown-menu-content", "w-auto min-w-24 shadow-lg", className)}
+      className={cn("w-auto min-w-24 dropdown-menu-content shadow-lg", className)}
       align={align}
       alignOffset={alignOffset}
       side={side}
