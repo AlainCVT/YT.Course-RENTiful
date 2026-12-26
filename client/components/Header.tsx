@@ -46,20 +46,7 @@ export const Header = ({ className }: PropsWithClassName) => {
     >
       <nav className="flex h-full items-center justify-between gap-4">
         <div className="flex items-center gap-4 md:gap-6">
-          <Button
-            variant={null}
-            className="group px-1! text-primary-950 transition-colors hover:text-primary-600 dark:text-primary-50 dark:hover:text-primary-400"
-            render={<Link href="/" scroll={false} />}
-            nativeButton={false}
-          >
-            <Logo />
-            <div className="text-xl font-bold uppercase">
-              RENT
-              <span className="font-light text-primary-600 transition-colors group-hover:text-primary-400 dark:text-primary-400 dark:group-hover:text-primary-600">
-                IFUL
-              </span>
-            </div>
-          </Button>
+          <Logo variant="link" />
           {isDashboardPage && authUser && (
             <>
               {authUser.userRole === "manager" && (

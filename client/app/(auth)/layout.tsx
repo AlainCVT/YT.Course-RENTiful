@@ -21,16 +21,7 @@ const components: NonNullable<ComponentProps<typeof Authenticator>["components"]
   Header() {
     return (
       <View>
-        <Heading
-          level={3}
-          className="flex items-center gap-1.5 text-primary-950 dark:text-primary-50"
-        >
-          <Logo className="size-4" />
-          <div className="text-xl font-bold uppercase">
-            RENT
-            <span className="font-light text-primary-600 dark:text-primary-400">IFUL</span>
-          </div>
-        </Heading>
+        <Logo variant="static" render={<Heading level={3} />} />
       </View>
     );
   },
