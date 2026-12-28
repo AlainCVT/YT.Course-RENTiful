@@ -25,8 +25,10 @@ export const Header = ({ className }: PropsWithClassName) => {
   const { data: authUser, isFetching, isLoading } = useGetAuthUserQuery();
   const dispatch = useAppDispatch();
   const router = useRouter();
-  const { toggleTheme } = useTheme();
   const pathname = usePathname();
+
+  const { isDark, toggleTheme } = useTheme();
+
   const isAuthStatusLoading = isLoading || (isFetching && !authUser);
 
   const isDashboardPage = pathname.startsWith("/managers") || pathname.startsWith("/tenants");
@@ -51,24 +53,26 @@ export const Header = ({ className }: PropsWithClassName) => {
             <>
               {authUser.userRole === "manager" && (
                 <Button
+                  className="hidden md:inline-flex"
                   variant="tinted"
                   color="neutral"
                   render={<Link href="/managers/new-property" />}
                   nativeButton={false}
                 >
                   <Plus className="size-4" />
-                  <span className="hidden md:inline">Add New Property</span>
+                  Add new property
                 </Button>
               )}
               {authUser.userRole === "tenant" && (
                 <Button
+                  className="hidden md:inline-flex"
                   variant="tinted"
                   color="neutral"
                   render={<Link href="/search" />}
                   nativeButton={false}
                 >
                   <Search className="size-4" />
-                  <span className="hidden md:block">Search Properties</span>
+                  Search properties
                 </Button>
               )}
             </>
@@ -79,7 +83,7 @@ export const Header = ({ className }: PropsWithClassName) => {
             Discover your perfect rental apartment with our advanced search
           </p>
         )}
-        <div className="flex items-center gap-4">
+        <div className="flex items-center gap-2 md:gap-4">
           {isAuthStatusLoading ? null : authUser ? (
             <DropdownMenu>
               <DropdownMenuTrigger className="group flex items-center gap-2 rounded-sm focus-neutral p-0.5">
@@ -96,7 +100,7 @@ export const Header = ({ className }: PropsWithClassName) => {
                   {authUser.userInfo?.name}
                 </p>
               </DropdownMenuTrigger>
-              <DropdownMenuContent className="w-36">
+              <DropdownMenuContent className="w-40 md:w-36">
                 <DropdownMenuItem
                   render={
                     <Link
@@ -108,8 +112,26 @@ export const Header = ({ className }: PropsWithClassName) => {
                     />
                   }
                 >
-                  Go to Dashboard
+                  Go to dashboard
                 </DropdownMenuItem>
+                {authUser.userRole === "manager" && (
+                  <DropdownMenuItem
+                    className="md:hidden"
+                    render={<Link href="/managers/new-property" />}
+                    nativeButton={false}
+                  >
+                    Add new property
+                  </DropdownMenuItem>
+                )}
+                {authUser.userRole === "tenant" && (
+                  <DropdownMenuItem
+                    className="md:hidden"
+                    render={<Link href="/search" />}
+                    nativeButton={false}
+                  >
+                    Search properties
+                  </DropdownMenuItem>
+                )}
                 <DropdownMenuSeparator />
                 <DropdownMenuItem
                   render={
@@ -123,7 +145,12 @@ export const Header = ({ className }: PropsWithClassName) => {
                   <Settings2 className="size-4" />
                   Settings
                 </DropdownMenuItem>
-                <DropdownMenuItem onClick={handleSignOut}>
+                <DropdownMenuItem onClick={() => toggleTheme()}>
+                  <Sun className="hidden dark:block" />
+                  <Moon className="dark:hidden" />
+                  {isDark ? "Light" : "Dark"} mode
+                </DropdownMenuItem>
+                <DropdownMenuItem onClick={() => handleSignOut()}>
                   <LogOut className="size-4" />
                   Sign out
                 </DropdownMenuItem>
@@ -145,8 +172,8 @@ export const Header = ({ className }: PropsWithClassName) => {
             </>
           )}
           <Button
+            className="hidden xs:inline-flex"
             aria-label="Toggle color theme"
-            title="Toggle color theme"
             variant="outline"
             color="neutral"
             shape="icon"
