@@ -3,6 +3,7 @@
 import { Amplify } from "aws-amplify";
 import type { PropsWithChildren } from "react";
 
+import { SidebarProvider } from "@/components/ui/sidebar";
 import { ThemeProvider } from "@/contexts/theme";
 import StoreProvider from "@/store/redux";
 
@@ -18,7 +19,9 @@ Amplify.configure({
 const Providers = ({ children }: PropsWithChildren) => {
   return (
     <StoreProvider>
-      <ThemeProvider>{children}</ThemeProvider>
+      <ThemeProvider>
+        <SidebarProvider>{children}</SidebarProvider>
+      </ThemeProvider>
     </StoreProvider>
   );
 };
