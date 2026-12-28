@@ -43,20 +43,7 @@ export const Footer = () => {
   return (
     <footer className="border-t border-t-slate-300 py-16 dark:border-t-slate-700">
       <Container className="grid justify-items-start gap-4 lg:grid-cols-[1fr_3fr] lg:gap-12">
-        <Button
-          variant={null}
-          className="group px-1! text-primary-950 transition-colors hover:text-primary-600 dark:text-primary-50 dark:hover:text-primary-400"
-          render={<Link href="/" scroll={false} />}
-          nativeButton={false}
-        >
-          <Logo />
-          <div className="text-xl font-bold uppercase">
-            RENT
-            <span className="font-light text-primary-600 transition-colors group-hover:text-primary-400 dark:text-primary-400 dark:group-hover:text-primary-600">
-              IFUL
-            </span>
-          </div>
-        </Button>
+        <Logo variant="link" />
         <div className="flex w-full flex-col gap-12">
           <div className="flex flex-col justify-between gap-4 lg:flex-row">
             <ul className="flex flex-col gap-1">
