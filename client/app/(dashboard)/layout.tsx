@@ -28,14 +28,10 @@ export default function DashboardLayout({ children }: PropsWithChildren) {
     }
   }, [authUser, pathname, router]);
 
-  if (isLoading || !authUser) {
-    return null;
-  }
-
   return (
-    <>
-      <Aside userRole={authUser.userRole} />
+    <div className="flex">
+      {!isLoading && authUser && <Aside userRole={authUser.userRole} />}
       <main className="grow">{children}</main>
-    </>
+    </div>
   );
 }

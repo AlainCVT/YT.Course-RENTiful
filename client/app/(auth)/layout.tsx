@@ -124,7 +124,7 @@ const formFields: AuthenticatorProps["formFields"] = {
   },
 };
 
-function AuthenticatedRedirect({ children }: PropsWithChildren) {
+function AuthenticatedRedirect() {
   const router = useRouter();
   const dispatch = useAppDispatch();
   const { user } = useAuthenticator((context) => [context.user]);
@@ -140,7 +140,7 @@ function AuthenticatedRedirect({ children }: PropsWithChildren) {
     }
   }, [dispatch, router, user]);
 
-  return user ? null : <>{children}</>;
+  return null;
 }
 
 export default function AuthLayout({ children }: PropsWithChildren) {
@@ -154,8 +154,9 @@ export default function AuthLayout({ children }: PropsWithChildren) {
         components={components}
         formFields={formFields}
       >
-        {() => <AuthenticatedRedirect>{children}</AuthenticatedRedirect>}
+        {() => <AuthenticatedRedirect />}
       </Authenticator>
+      {children}
     </main>
   );
 }
