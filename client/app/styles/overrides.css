@@ -1,5 +1,5 @@
 [data-amplify-authenticator][data-variation="default"] {
-  @apply container mx-auto flex items-center justify-center px-6 py-6 sm:px-8 lg:px-12 xl:px-16;
+  @apply container mx-auto flex items-center justify-center container-px py-6;
 }
 
 [data-amplify-authenticator] [data-amplify-container] {

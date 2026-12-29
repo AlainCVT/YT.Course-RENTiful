@@ -22,7 +22,7 @@ export const Hero = () => {
         preload
       />
       <div className="absolute inset-0 bg-slate-950/60 backdrop-blur-xs" />
-      <div className="absolute flex max-w-4xl flex-col gap-8 px-6 text-center sm:px-8 lg:px-12 xl:px-16">
+      <div className="absolute flex max-w-4xl flex-col gap-8 container-px text-center">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}

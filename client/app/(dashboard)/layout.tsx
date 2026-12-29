@@ -31,7 +31,7 @@ export default function DashboardLayout({ children }: PropsWithChildren) {
   return (
     <div className="flex">
       {!isLoading && authUser && <Aside userRole={authUser.userRole} />}
-      <main className="grow">{children}</main>
+      <main className="grow container-px py-8">{children}</main>
     </div>
   );
 }

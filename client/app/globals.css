@@ -6,6 +6,7 @@
 @import "./styles/ui/dropdown-menu.css";
 @import "./styles/ui/input.css";
 @import "./styles/ui/sidebar.css";
+@import "./styles/ui/utils/container.css";
 @import "./styles/ui/utils/disabled.css";
 @import "./styles/ui/utils/focus.css";
 @import "./styles/ui/utils/highlight.css";

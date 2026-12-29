@@ -13,10 +13,7 @@ export const Container = <T extends ElementType = "div">({
   const Component = as ?? "div";
 
   return (
-    <Component
-      className={clsx(className, "container mx-auto px-6 sm:px-8 lg:px-12 xl:px-16")}
-      {...props}
-    >
+    <Component className={clsx(className, "container mx-auto container-px")} {...props}>
       {children}
     </Component>
   );
