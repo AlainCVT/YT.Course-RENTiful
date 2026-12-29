@@ -1,6 +1,9 @@
 import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
 import { fetchAuthSession, getCurrentUser } from "aws-amplify/auth";
 
+import { withToast } from "@/lib/utils";
+import { Manager, Tenant } from "@/types/schema";
+
 const ENDPOINTS = {
   manager: {
     add: "/managers",
@@ -28,7 +31,7 @@ export const api = createApi({
     },
   }),
   reducerPath: "api",
-  tagTypes: [],
+  tagTypes: ["Managers", "Tenants"],
   endpoints: (build) => ({
     getAuthUser: build.query<User | null, void>({
       queryFn: async (_, __, ___, fetchWithBQ) => {
@@ -67,7 +70,61 @@ export const api = createApi({
         }
       },
     }),
+
+    updateTenantSettings: build.mutation<Tenant, { cognitoId: string } & Partial<Tenant>>({
+      query: ({ cognitoId, ...updatedTenant }) => ({
+        url: `/tenants/${cognitoId}`,
+        method: "PUT",
+        body: updatedTenant,
+      }),
+      invalidatesTags: (result) => [{ type: "Tenants", id: result?.id }],
+      async onQueryStarted(_, { dispatch, queryFulfilled }) {
+        const updateAuthUser = queryFulfilled.then(({ data }) => {
+          dispatch(
+            api.util.updateQueryData("getAuthUser", undefined, (draft) => {
+              if (draft) {
+                draft.userInfo = data;
+              }
+            }),
+          );
+          return { data };
+        });
+        await withToast(updateAuthUser, {
+          success: "Settings updated successfully!",
+          error: "Failed to update settings.",
+        });
+      },
+    }),
+
+    updateManagerSettings: build.mutation<Manager, { cognitoId: string } & Partial<Manager>>({
+      query: ({ cognitoId, ...updatedManager }) => ({
+        url: `/managers/${cognitoId}`,
+        method: "PUT",
+        body: updatedManager,
+      }),
+      invalidatesTags: (result) => [{ type: "Managers", id: result?.id }],
+      async onQueryStarted(_, { dispatch, queryFulfilled }) {
+        const updateAuthUser = queryFulfilled.then(({ data }) => {
+          dispatch(
+            api.util.updateQueryData("getAuthUser", undefined, (draft) => {
+              if (draft) {
+                draft.userInfo = data;
+              }
+            }),
+          );
+          return { data };
+        });
+        await withToast(updateAuthUser, {
+          success: "Settings updated successfully!",
+          error: "Failed to update settings.",
+        });
+      },
+    }),
   }),
 });
 
-export const { useGetAuthUserQuery } = api;
+export const {
+  useGetAuthUserQuery,
+  useUpdateTenantSettingsMutation,
+  useUpdateManagerSettingsMutation,
+} = api;
