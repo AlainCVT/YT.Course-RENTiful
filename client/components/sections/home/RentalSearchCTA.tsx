@@ -6,10 +6,13 @@ import Link from "next/link";
 
 import { Container } from "@/components/Container";
 import { Button } from "@/components/ui/button";
+import { useGetAuthUserQuery } from "@/store/api";
 
 const MotionContainer = motion.create(Container);
 
-export const CallToAction = () => {
+export const RentalSearchCTA = () => {
+  const { data: authUser } = useGetAuthUserQuery();
+
   return (
     <div className="dark relative border-t border-t-slate-300 py-12 dark:border-t-slate-700">
       <Image
@@ -50,15 +53,35 @@ export const CallToAction = () => {
             >
               Search
             </Button>
-            <Button
-              variant="outline"
-              color="neutral"
-              size="lg"
-              render={<Link href="/sign-up" />}
-              nativeButton={false}
-            >
-              Sign up
-            </Button>
+            {authUser ? (
+              <Button
+                variant="outline"
+                color="neutral"
+                size="lg"
+                render={
+                  <Link
+                    href={
+                      authUser.userRole === "manager"
+                        ? "/managers/properties"
+                        : "/tenants/favorites"
+                    }
+                  />
+                }
+                nativeButton={false}
+              >
+                Dashboard
+              </Button>
+            ) : (
+              <Button
+                variant="outline"
+                color="neutral"
+                size="lg"
+                render={<Link href="/sign-up" />}
+                nativeButton={false}
+              >
+                Sign up
+              </Button>
+            )}
           </div>
         </motion.div>
       </MotionContainer>

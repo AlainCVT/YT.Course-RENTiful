@@ -1,7 +1,7 @@
-import { CallToAction } from "@/components/sections/CallToAction";
-import { Discover } from "@/components/sections/Discover";
-import { Feature } from "@/components/sections/Features";
-import { Hero } from "@/components/sections/Hero";
+import { Discover } from "@/components/sections/home/Discover";
+import { Feature } from "@/components/sections/home/Features";
+import { Hero } from "@/components/sections/home/Hero";
+import { RentalSearchCTA } from "@/components/sections/home/RentalSearchCTA";
 
 export default function Landing() {
   return (
@@ -11,7 +11,7 @@ export default function Landing() {
         <Feature />
         <Discover />
       </div>
-      <CallToAction />
+      <RentalSearchCTA />
     </>
   );
 }

@@ -11,22 +11,22 @@
  * Button filled
  */
 @utility button-filled-primary {
-  @apply border-primary-300 bg-primary-400 text-primary-50 hover:bg-primary-500 dark:border-primary-700 dark:bg-primary-600;
+  @apply border-primary-300 bg-primary-500 text-primary-50 hover:bg-primary-600 dark:border-primary-700 dark:hover:bg-primary-400;
 }
 @utility button-filled-neutral {
-  @apply border-slate-300 bg-slate-400 text-slate-50 hover:bg-slate-500 dark:border-slate-700 dark:bg-slate-600;
+  @apply border-slate-300 bg-slate-500 text-slate-50 hover:bg-slate-600 dark:border-slate-700 dark:hover:bg-slate-400;
 }
 @utility button-filled-danger {
-  @apply border-rose-300 bg-rose-400 text-rose-50 hover:bg-rose-500 dark:border-rose-700 dark:bg-rose-600;
+  @apply border-rose-300 bg-rose-500 text-rose-50 hover:bg-rose-600 dark:border-rose-700 dark:hover:bg-rose-400;
 }
 @utility button-filled-info {
-  @apply border-sky-300 bg-sky-400 text-sky-50 hover:bg-sky-500 dark:border-sky-700 dark:bg-sky-600;
+  @apply border-sky-300 bg-sky-500 text-sky-50 hover:bg-sky-600 dark:border-sky-700 dark:hover:bg-sky-400;
 }
 @utility button-filled-success {
-  @apply border-emerald-300 bg-emerald-400 text-emerald-50 hover:bg-emerald-500 dark:border-emerald-700 dark:bg-emerald-600;
+  @apply border-emerald-300 bg-emerald-500 text-emerald-50 hover:bg-emerald-600 dark:border-emerald-700 dark:hover:bg-emerald-400;
 }
 @utility button-filled-warning {
-  @apply border-amber-300 bg-amber-400 text-amber-50 hover:bg-amber-500 dark:border-amber-700 dark:bg-amber-600;
+  @apply border-amber-300 bg-amber-500 text-amber-50 hover:bg-amber-600 dark:border-amber-700 dark:hover:bg-amber-400;
 }
 
 /**

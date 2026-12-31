@@ -55,7 +55,7 @@ export const Header = ({ className }: PropsWithClassName) => {
   return (
     <header
       className={clsx(
-        "sticky top-0 z-50 flex h-12 min-h-12 w-full items-center justify-between gap-4 border-b border-b-slate-300 bg-slate-50 px-8 shadow-xl dark:border-b-slate-700 dark:bg-slate-800",
+        "sticky top-0 z-50 flex h-12 min-h-12 w-full items-center justify-between gap-4 border-b border-b-slate-300 bg-slate-50 container-px shadow-xl dark:border-b-slate-700 dark:bg-slate-800",
         className,
       )}
     >

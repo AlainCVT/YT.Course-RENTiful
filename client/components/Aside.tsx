@@ -51,7 +51,7 @@ export const Aside = ({ userRole }: AsideProps) => {
               className={clsx(
                 "pointer-events-none absolute left-0 px-2.5 transition-[opacity,translate] duration-200",
                 {
-                  "-translate-x-8 opacity-0": !open,
+                  "md:-translate-x-8 md:opacity-0": !open,
                 },
               )}
             >
@@ -73,7 +73,7 @@ export const Aside = ({ userRole }: AsideProps) => {
                   <link.icon />
                   <span
                     className={clsx("transition-transform duration-200", {
-                      "opacity-0": !open,
+                      "md:opacity-0": !open,
                     })}
                   >
                     {link.label}
