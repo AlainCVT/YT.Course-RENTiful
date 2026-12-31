@@ -7,8 +7,8 @@ import morgan from "morgan";
 
 import { authMiddleware } from "@/middlewares/auth.middlewares";
 
-import { tenantRoutes } from "@/routes/tenant.routes";
 import { managerRoutes } from "@/routes/manager.routes";
+import { tenantRoutes } from "@/routes/tenant.routes";
 
 dotenv.config();
 
@@ -21,8 +21,8 @@ app.use(bodyParser.json());
 app.use(bodyParser.urlencoded({ extended: false }));
 app.use(cors());
 
-app.use("/tenants", authMiddleware(["tenant"]), tenantRoutes);
 app.use("/managers", authMiddleware(["manager"]), managerRoutes);
+app.use("/tenants", authMiddleware(["tenant"]), tenantRoutes);
 
 const port = process.env.PORT || 3001;
 app.listen(port, () => {

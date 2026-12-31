@@ -1,6 +1,8 @@
 import { PrismaClient } from "@prisma/client";
 import type { Request, Response } from "express";
 
+import { getErrorMessage } from "@/utils/errors";
+
 const prisma = new PrismaClient();
 
 export const addManager = async (
@@ -21,9 +23,7 @@ export const addManager = async (
 
     res.status(201).json(manager);
   } catch (error) {
-    res.status(500).json({
-      message: `Error creating manager: ${error instanceof Error ? error.message : "Could not add manager"}`,
-    });
+    res.status(500).json(getErrorMessage("POST", "manager", error));
   }
 };
 
@@ -41,12 +41,12 @@ export const getManager = async (
     if (manager) {
       res.json(manager);
     } else {
-      res.status(404).json({ message: "Manager not found" });
+      res
+        .status(404)
+        .json(getErrorMessage("GET", "manager", "manager not found"));
     }
   } catch (error) {
-    res.status(500).json({
-      message: `Error reading manager: ${error instanceof Error ? error.message : "Could not get manager"}`,
-    });
+    res.status(500).json(getErrorMessage("GET", "manager", error));
   }
 };
 
@@ -69,8 +69,6 @@ export const editManager = async (
 
     res.json(manager);
   } catch (error) {
-    res.status(500).json({
-      message: `Error reading manager: ${error instanceof Error ? error.message : "Could not get manager"}`,
-    });
+    res.status(500).json(getErrorMessage("PUT", "manager", error));
   }
 };

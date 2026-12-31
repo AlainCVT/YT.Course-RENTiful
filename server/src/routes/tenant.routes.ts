@@ -1,9 +1,10 @@
+import express from "express";
+
 import {
   addTenant,
   editTenant,
   getTenant,
 } from "@/controllers/tenant.controller";
-import express from "express";
 
 const router = express.Router();
 

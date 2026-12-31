@@ -1,6 +1,8 @@
 import { PrismaClient } from "@prisma/client";
 import type { Request, Response } from "express";
 
+import { getErrorMessage } from "@/utils/errors";
+
 const prisma = new PrismaClient();
 
 export const addTenant = async (req: Request, res: Response): Promise<void> => {
@@ -18,9 +20,7 @@ export const addTenant = async (req: Request, res: Response): Promise<void> => {
 
     res.status(201).json(tenant);
   } catch (error) {
-    res.status(500).json({
-      message: `Error creating tenant: ${error instanceof Error ? error.message : "Could not add tenant"}`,
-    });
+    res.status(500).json(getErrorMessage("POST", "tenant", error));
   }
 };
 
@@ -38,12 +38,12 @@ export const getTenant = async (req: Request, res: Response): Promise<void> => {
     if (tenant) {
       res.json(tenant);
     } else {
-      res.status(404).json({ message: "Tenant not found" });
+      res
+        .status(404)
+        .json(getErrorMessage("POST", "tenant", "tenant not found"));
     }
   } catch (error) {
-    res.status(500).json({
-      message: `Error reading tenant: ${error instanceof Error ? error.message : "Could not get tenant"}`,
-    });
+    res.status(500).json(getErrorMessage("GET", "tenant", error));
   }
 };
 
@@ -66,8 +66,6 @@ export const editTenant = async (
 
     res.json(tenant);
   } catch (error) {
-    res.status(500).json({
-      message: `Error reading tenant: ${error instanceof Error ? error.message : "Could not get tenant"}`,
-    });
+    res.status(500).json(getErrorMessage("PUT", "tenant", error));
   }
 };

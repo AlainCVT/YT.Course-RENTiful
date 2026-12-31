@@ -1,9 +1,10 @@
+import express from "express";
+
 import {
   addManager,
   editManager,
   getManager,
 } from "@/controllers/manager.controller";
-import express from "express";
 
 const router = express.Router();
 
