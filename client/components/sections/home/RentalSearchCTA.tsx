@@ -32,7 +32,7 @@ export const RentalSearchCTA = () => {
         viewport={{ once: true }}
         className="relative flex flex-col items-center justify-center gap-4 lg:flex-row lg:gap-24"
       >
-        <h2 className="text-center text-2xl font-bold text-white lg:text-right">
+        <h2 className="text-center text-2xl font-bold lg:text-right dark:text-white">
           Find Your Dream Rental Property
         </h2>
         <motion.div
@@ -42,7 +42,7 @@ export const RentalSearchCTA = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
         >
-          <p className="text-center text-slate-100 lg:text-left">
+          <p className="text-center lg:text-left">
             Discover a wide range of rental properties in your desired location.
           </p>
           <div className="flex justify-center gap-2 lg:justify-start">

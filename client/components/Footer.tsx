@@ -73,7 +73,7 @@ export const Footer = () => {
               ))}
             </div>
           </div>
-          <span className="text-sm font-light text-slate-500">
+          <span className="text-sm font-light text-slate-600 dark:text-slate-400">
             © RENTiful. All rights reserved.
           </span>
         </div>

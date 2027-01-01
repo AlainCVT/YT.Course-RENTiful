@@ -1,0 +1,11 @@
+/**
+ * Form
+ */
+
+@utility form-item {
+  @apply relative flex cursor-pointer items-center gap-1.5 rounded-xs text-sm outline-hidden select-none;
+  @apply text-slate-700 focus:bg-slate-500/20 focus:text-slate-700 dark:text-slate-300 dark:focus:text-slate-300;
+  @apply not-data-[variant=destructive]:focus:**:text-slate-700 dark:not-data-[variant=destructive]:focus:**:text-slate-300;
+  @apply transition-colors duration-200;
+  @apply [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4;
+}

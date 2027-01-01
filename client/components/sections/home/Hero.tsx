@@ -29,10 +29,10 @@ export const Hero = () => {
           transition={{ duration: 0.8, ease: "easeInOut" }}
           className="flex flex-col gap-4"
         >
-          <h1 className="text-3xl font-bold text-white md:text-4xl lg:text-5xl">
+          <h1 className="text-3xl font-bold md:text-4xl lg:text-5xl dark:text-white">
             Start your journey to finding the perfect place to call home
           </h1>
-          <p className="text-lg text-slate-100 lg:text-xl">
+          <p className="text-lg lg:text-xl">
             Explore our wide range of rental properties tailored to fit your lifestyle and needs!
           </p>
         </motion.div>

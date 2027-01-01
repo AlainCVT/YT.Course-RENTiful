@@ -2,11 +2,14 @@
  * Disabled
  */
 @utility disabled {
-  @apply disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50;
+  @apply disabled:cursor-not-allowed disabled:opacity-50;
 }
 @utility data-disabled {
-  @apply data-disabled:pointer-events-none data-disabled:cursor-not-allowed data-disabled:opacity-50;
+  @apply data-disabled:cursor-not-allowed data-disabled:opacity-50;
 }
 @utility aria-disabled {
-  @apply aria-disabled:pointer-events-none aria-disabled:cursor-not-allowed aria-disabled:opacity-50;
+  @apply aria-disabled:cursor-not-allowed aria-disabled:opacity-50;
+}
+@utility peer-disabled {
+  @apply peer-disabled:cursor-not-allowed peer-disabled:opacity-50;
 }

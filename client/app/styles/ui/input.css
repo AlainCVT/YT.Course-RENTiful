@@ -2,7 +2,7 @@
  * Input
  */
 @utility input {
-  @apply w-full min-w-0 rounded-sm px-2.5 py-1 text-base backdrop-blur-xs transition-colors outline-none md:text-sm;
+  @apply w-full min-w-0 shrink-0 rounded-sm px-2.5 py-1 text-base backdrop-blur-xs transition-colors outline-none md:text-sm;
   @apply border border-slate-300 bg-white text-slate-900 not-disabled:hover:border-slate-400 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:not-disabled:hover:border-slate-600;
   @apply file:inline-flex file:h-6 file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-slate-600 dark:file:text-slate-400;
   @apply disabled:cursor-not-allowed disabled:bg-slate-500/10 disabled:text-slate-500;
